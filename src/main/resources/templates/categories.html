@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Categories</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/products">Products</a>
+    <a href="/categories">Categories</a>
+</div>
+
+<div class="container">
+    <h2>Categories</h2>
+
+    <form th:action="@{/categories}" th:object="${category}" method="post">
+        <input type="text" th:field="*{name}" placeholder="New category name" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${categories}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.name}"></td>
+            <td>
+                <a class="btn" th:href="@{'/categories/edit/' + ${c.id}}">Edit</a>
+                <a class="btn btn-danger" th:href="@{'/categories/delete/' + ${c.id}}"
+                   onclick="return confirm('Delete this category?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

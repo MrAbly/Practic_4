@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.id != null} ? 'Edit Product' : 'Add Product'"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/products">Products</a>
+    <a href="/categories">Categories</a>
+</div>
+
+<div class="container">
+    <h2 th:text="${product.id != null} ? 'Edit Product' : 'Add Product'"></h2>
+
+    <form th:action="@{/products}" th:object="${product}" method="post" class="form-card">
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-group">
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" th:field="*{name}" placeholder="Enter product name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price:</label><br>
+            <input type="number" id="price" th:field="*{price}" placeholder="Enter price" required>
+        </div>
+
+        <div class="form-group">
+            <label for="photo">Photo URL:</label><br>
+            <input type="text" id="photo" th:field="*{photo}" placeholder="Enter image URL (optional)">
+
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category:</label><br>
+            <select id="category" th:field="*{category.id}" required>
+                <option value="" disabled selected>Select category</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}"
+                        th:text="${c.name}"
+                        th:selected="${product.category != null and c.id == product.category.id}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Save</button>
+            <a href="/products" class="btn btn-danger">Cancel</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

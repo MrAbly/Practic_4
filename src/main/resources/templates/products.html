@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/products">Products</a>
+    <a href="/categories">Categories</a>
+</div>
+
+<div class="container">
+    <h2>Products</h2>
+
+    <div style="text-align: center;">
+        <a class="btn" href="/products/new">+ Add Product</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.id}"></td>
+            <td>
+                <img th:src="${p.photo}" class="product-img" alt="photo">
+            </td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.price} + ' $'"></td>
+            <td th:text="${p.category != null ? p.category.name : 'No category'}"></td>
+            <td>
+                <a class="btn" th:href="@{'/products/edit/' + ${p.id}}">Edit</a>
+                <a class="btn btn-danger" th:href="@{'/products/delete/' + ${p.id}}"
+                   onclick="return confirm('Delete this product?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
